@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURELIA & CO. — Bespoke Certificate Atelier</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Luxury Editorial & Calligraphy Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Allura&family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Inter:wght@300;400;500;600;700&family=Mr+De+Haviland&family=Pinyon+Script&family=Sacramento&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- html2canvas for 3x High-Res PNG Export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <style>
+        /* Editorial & Certificate Font Families */
+        .font-cinzel { font-family: 'Cinzel', serif; }
+        .font-cormorant { font-family: 'Cormorant Garamond', serif; }
+        .font-inter { font-family: 'Inter', sans-serif; }
+
+        /* 6 Bespoke Calligraphy Signature Fonts */
+        .sig-great-vibes { font-family: 'Great Vibes', cursive; }
+        .sig-alex-brush { font-family: 'Alex Brush', cursive; }
+        .sig-allura { font-family: 'Allura', cursive; }
+        .sig-sacramento { font-family: 'Sacramento', cursive; }
+        .sig-pinyon { font-family: 'Pinyon Script', cursive; }
+        .sig-haviland { font-family: 'Mr De Haviland', cursive; }
+
+        /* Gold Foil Shimmer & Luxury Gradients */
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 45%, #aa7c11 75%, #f5e7a3 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gold-foil-btn {
+            background: linear-gradient(135deg, #d4af37 0%, #b58926 50%, #d4af37 100%);
+            background-size: 200% auto;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .gold-foil-btn:hover {
+            background-position: right center;
+            box-shadow: 0 10px 30px -5px rgba(212, 175, 55, 0.45);
+            transform: translateY(-1px);
+        }
+
+        /* Studio Velvet Desk Background */
+        .studio-desk-bg {
+            background-color: #0b0d0e;
+            background-image: 
+                radial-gradient(circle at 50% 45%, rgba(22, 34, 30, 0.85) 0%, rgba(9, 11, 12, 0.98) 100%),
+                radial-gradient(rgba(212, 175, 55, 0.06) 1px, transparent 0);
+            background-size: 100% 100%, 24px 24px;
+        }
+
+        /* Certificate Aspect Ratio & Container Query Scaling */
+        .certificate-wrapper {
+            width: 100%;
+            max-width: 920px;
+            aspect-ratio: 1.414 / 1; /* Landscape A4 / Letter Proportion */
+            container-type: inline-size;
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+        }
+
+        /* Container-Relative Typography inside Certificate */
+        .cert-org { font-size: 1.35cqw; letter-spacing: 0.28em; }
+        .cert-title { font-size: 3.65cqw; line-height: 1.15; letter-spacing: 0.1em; }
+        .cert-subtitle { font-size: 1.45cqw; }
+        .cert-recipient { font-size: 4.9cqw; line-height: 1.15; }
+        .cert-body { font-size: 1.4cqw; line-height: 1.65; }
+        .cert-meta { font-size: 1.1cqw; }
+        .cert-sig-name { font-size: 1.3cqw; }
+        .cert-sig-title { font-size: 1.0cqw; }
+        .cert-seal-size { width: 10.8cqw; height: 10.8cqw; }
+
+        /* Authentic Certificate Paper & Security Textures */
+        .paper-ivory-parchment {
+            background-color: #fbf7ee;
+            background-image: 
+                radial-gradient(ellipse at center, rgba(255,255,255,0.7) 0%, rgba(212,186,132,0.24) 100%),
+                repeating-linear-gradient(45deg, rgba(180,138,62,0.03) 0px, rgba(180,138,62,0.03) 2px, transparent 2px, transparent 9px);
+            color: #1c1917;
+        }
+        .paper-guilloche-wave {
+            background-color: #fcfaf4;
+            background-image: 
+                radial-gradient(circle at 50% 50%, rgba(180, 138, 62, 0.065) 2px, transparent 2.5px),
+                repeating-radial-gradient(circle at 0 0, transparent 0, rgba(180, 138, 62, 0.04) 14px, transparent 28px),
+                repeating-radial-gradient(circle at 100% 100%, transparent 0, rgba(16, 65, 52, 0.035) 14px, transparent 28px);
+            background-size: 24px 24px, 120px 120px, 120px 120px;
+            color: #1c1917;
+        }
+        .paper-royal-marble {
+            background-color: #f8fafc;
+            background-image: 
+                linear-gradient(125deg, rgba(226, 232, 240, 0.55) 0%, rgba(255, 255, 255, 0.92) 45%, rgba(203, 213, 225, 0.45) 100%),
+                radial-gradient(circle at 20% 25%, rgba(148, 163, 184, 0.14) 0%, transparent 50%),
+                radial-gradient(circle at 80% 75%, rgba(212, 175, 55, 0.09) 0%, transparent 50%);
+            color: #0f172a;
+        }
+        .paper-vintage-linen {
+            background-color: #f3e8d2;
+            background-image: 
+                radial-gradient(circle at center, rgba(255,252,245,0.45) 20%, rgba(176,142,88,0.3) 100%),
+                linear-gradient(90deg, rgba(120,85,40,0.035) 1px, transparent 1px),
+                linear-gradient(0deg, rgba(120,85,40,0.035) 1px, transparent 1px);
+            background-size: 100% 100%, 8px 8px, 8px 8px;
+            color: #1c1917;
+        }
+        .paper-imperial-obsidian {
+            background-color: #111514;
+            background-image: 
+                radial-gradient(circle at 50% 35%, rgba(26, 46, 40, 0.75) 0%, rgba(12, 15, 14, 0.98) 100%),
+                repeating-radial-gradient(circle at 50% 50%, transparent 0, rgba(212, 175, 55, 0.04) 18px, transparent 36px);
+            color: #f8fafc;
+        }
+
+        /* Drawer Slide-In Animation */
+        @keyframes drawerReveal {
+            from { opacity: 0; transform: translateX(-14px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .animate-drawer {
+            animation: drawerReveal 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Custom Luxury Scrollbar */
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: #121516; }
+        ::-webkit-scrollbar-thumb { background: #333b3d; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #d4af37; }
+
+        /* Print Media Rule — Prints ONLY the Certificate */
+        @media print {
+            @page { size: landscape; margin: 0; }
+            body { background: white !important; margin: 0 !important; padding: 0 !important; }
+            .no-print { display: none !important; }
+            #page-landing { display: none !important; }
+            #page-studio { display: block !important; height: auto !important; overflow: visible !important; }
+            #studio-canvas-stage {
+                padding: 0 !important;
+                margin: 0 !important;
+                background: white !important;
+                width: 100vw !important;
+                height: 100vh !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+            }
+            .certificate-wrapper {
+                max-width: none !important;
+                width: 100vw !important;
+                height: 100vh !important;
+                transform: none !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-[#0a0c0d] text-stone-100 font-inter antialiased selection:bg-[#d4af37]/30 selection:text-[#f3e5ab]">
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 1: LUXURY LANDING & TEMPLATE SHOWCASE PAGE                       -->
+    <!-- ===================================================================== -->
+    <div id="page-landing" class="min-h-screen flex flex-col justify-between relative overflow-x-hidden">
+        
+        <!-- Subtle Ambient Radial Glow -->
+        <div class="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[520px] bg-[#d4af37]/[0.07] blur-[140px] rounded-full"></div>
+
+        <!-- Editorial Navigation Bar -->
+        <header class="relative z-20 border-b border-white/10 bg-[#0a0c0d]/80 backdrop-blur-md sticky top-0">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full border border-[#d4af37]/50 bg-[#121716] flex items-center justify-center shadow-inner">
+                        <i data-lucide="crown" class="w-5 h-5 text-[#d4af37]"></i>
+                    </div>
+                    <div>
+                        <span class="font-cinzel text-lg sm:text-xl font-bold tracking-[0.2em] text-white block leading-none">AURELIA & CO.</span>
+                        <span class="text-[10px] uppercase tracking-[0.3em] text-[#d4af37]/80 block mt-1">Bespoke Certificate Atelier</span>
+                    </div>
+                </div>
+
+                <nav class="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.2em] text-stone-400">
+                    <a href="#templates-section" class="hover:text-[#d4af37] transition">Templates</a>
+                    <a href="#craft-section" class="hover:text-[#d4af37] transition">Craftsmanship</a>
+                </nav>
+
+                <button onclick="openStudio()" class="gold-foil-btn text-[#0b0d0e] font-semibold text-xs sm:text-sm uppercase tracking-[0.15em] px-5 py-2.5 rounded-full flex items-center gap-2 cursor-pointer shadow-lg">
+                    <span>Launch Studio</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Editorial Hero Section -->
+        <section class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pt-16 pb-20 lg:pt-24 lg:pb-28">
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                
+                <!-- Left Editorial Copy -->
+                <div class="lg:col-span-6 space-y-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#d4af37]/30 bg-[#d4af37]/10 text-[#f3e5ab] text-xs tracking-[0.2em] uppercase">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#d4af37]"></i>
+                        <span>Archival Edition • 2026</span>
+                    </div>
+
+                    <h1 class="font-cinzel text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.12] tracking-wide text-white">
+                        Craft Diplomas of <span class="gold-gradient-text">Timeless Prestige</span>
+                    </h1>
+
+                    <p class="font-cormorant text-xl sm:text-2xl text-stone-300 leading-relaxed max-w-xl mx-auto lg:mx-0">
+                        Compose distinguished awards, royal charters, and executive credentials on guilloche security parchment—complete with our live Name-to-Signature calligraphy engine.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <button onclick="openStudio()" class="w-full sm:w-auto gold-foil-btn text-[#0b0d0e] font-bold text-xs sm:text-sm uppercase tracking-[0.18em] px-8 py-4 rounded-full flex items-center justify-center gap-2.5 cursor-pointer">
+                            <i data-lucide="pen-tool" class="w-4 h-4"></i>
+                            <span>Launch Design Studio</span>
+                        </button>
+                        <a href="#templates-section" class="w-full sm:w-auto px-7 py-4 rounded-full border border-white/20 hover:border-[#d4af37]/60 bg-white/[0.03] hover:bg-white/[0.07] text-stone-200 text-xs sm:text-sm uppercase tracking-[0.18em] font-medium transition flex items-center justify-center gap-2">
+                            <span>Browse Templates</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 text-[#d4af37]"></i>
+                        </a>
+                    </div>
+
+                    <!-- Trust Metrics -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-md mx-auto lg:mx-0">
+                        <div>
+                            <div class="font-cinzel text-xl font-bold text-[#d4af37]">300 DPI</div>
+                            <div class="text-[11px] uppercase tracking-wider text-stone-400 mt-0.5">Archival Export</div>
+                        </div>
+                        <div>
+                            <div class="font-cinzel text-xl font-bold text-[#d4af37]">6 Styles</div>
+                            <div class="text-[11px] uppercase tracking-wider text-stone-400 mt-0.5">Calligraphy Ink</div>
+                        </div>
+                        <div>
+                            <div class="font-cinzel text-xl font-bold text-[#d4af37]">5 Papers</div>
+                            <div class="text-[11px] uppercase tracking-wider text-stone-400 mt-0.5">Guilloche & Foil</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Hero Showcase Card (Interactive Miniature Preview) -->
+                <div class="lg:col-span-6">
+                    <div onclick="loadPresetAndOpen('royal-diploma')" class="group relative cursor-pointer rounded-2xl p-3 sm:p-5 bg-gradient-to-b from-white/10 to-white/[0.02] border border-[#d4af37]/30 shadow-[0_30px_80px_rgba(0,0,0,0.85)] hover:border-[#d4af37]/70 transition-all duration-500">
+                        <div class="absolute -top-3.5 right-6 bg-[#141918] border border-[#d4af37]/50 text-[#f3e5ab] text-[10px] uppercase tracking-[0.2em] px-3 py-1 rounded-full shadow-md">
+                            Click to Customize in Studio
+                        </div>
+                        
+                        <!-- Miniature Luxury Certificate Specimen -->
+                        <div class="aspect-[1.414/1] w-full paper-ivory-parchment rounded-lg p-6 sm:p-8 flex flex-col items-center justify-between text-center relative overflow-hidden shadow-inner group-hover:scale-[1.01] transition-transform duration-500">
+                            <div class="absolute inset-2.5 border-2 border-[#b48a3e]"></div>
+                            <div class="absolute inset-3.5 border border-[#b48a3e]/50"></div>
+                            
+                            <div class="relative z-10 mt-1">
+                                <div class="font-cinzel text-[9px] sm:text-[10px] tracking-[0.3em] text-stone-600 uppercase">Oxford Royal Conservatory</div>
+                                <div class="font-cinzel text-lg sm:text-2xl font-bold text-[#9a7228] tracking-[0.12em] mt-1">DIPLOMA OF HONORS</div>
+                            </div>
+
+                            <div class="relative z-10 my-auto space-y-1">
+                                <div class="font-cormorant italic text-xs sm:text-sm text-stone-600">Be it known that</div>
+                                <div class="sig-great-vibes text-3xl sm:text-5xl text-stone-900">Lady Victoria Sterling</div>
+                                <div class="font-cormorant text-[10px] sm:text-xs text-stone-600 max-w-xs mx-auto leading-snug">
+                                    Has fulfilled all sovereign requirements with Summa Cum Laude distinction.
+                                </div>
+                            </div>
+
+                            <div class="relative z-10 w-full flex items-end justify-between px-4 pb-1">
+                                <div class="text-center">
+                                    <div class="sig-alex-brush text-base sm:text-xl text-[#1e3a8a] -rotate-6">Lord A. Cavendish</div>
+                                    <div class="border-t border-stone-400 text-[8px] uppercase tracking-widest text-stone-600 pt-0.5 px-2">Chancellor</div>
+                                </div>
+                                <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#b48a3e] flex items-center justify-center text-white shadow-md">
+                                    <i data-lucide="award" class="w-5 h-5"></i>
+                                </div>
+                                <div class="text-center">
+                                    <div class="sig-allura text-base sm:text-xl text-[#1e3a8a] -rotate-6">Eleanor Vance</div>
+                                    <div class="border-t border-stone-400 text-[8px] uppercase tracking-widest text-stone-600 pt-0.5 px-2">Dean of Fellows</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Interactive Template Gallery Section -->
+        <section id="templates-section" class="relative z-10 border-t border-white/10 bg-[#0d1011] py-20">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                    <div>
+                        <span class="text-xs uppercase tracking-[0.28em] text-[#d4af37] font-semibold">Curated Editions</span>
+                        <h2 class="font-cinzel text-3xl sm:text-4xl font-bold text-white mt-2">Select a Master Template</h2>
+                    </div>
+                    <p class="font-cormorant text-lg text-stone-400 max-w-md">
+                        Choose any bespoke edition below to launch directly into the dedicated Design Studio with pre-configured typography, foil borders, and signatures.
+                    </p>
+                </div>
+
+                <!-- 4 Luxury Preset Cards -->
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    
+                    <!-- Preset 1: Royal Academy Diploma -->
+                    <div onclick="loadPresetAndOpen('royal-diploma')" class="group cursor-pointer rounded-2xl bg-[#131718] border border-white/10 hover:border-[#d4af37]/60 p-4 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+                        <div>
+                            <div class="aspect-[1.414/1] rounded-xl paper-ivory-parchment p-4 flex flex-col justify-between items-center text-center relative overflow-hidden mb-4">
+                                <div class="absolute inset-1.5 border-2 border-[#b48a3e]"></div>
+                                <span class="font-cinzel text-[8px] tracking-[0.2em] text-stone-500 mt-1">ROYAL CONSERVATORY</span>
+                                <span class="font-cinzel text-xs font-bold text-[#9a7228]">ROYAL ACADEMY DIPLOMA</span>
+                                <span class="sig-great-vibes text-2xl text-stone-900">Victoria Sterling</span>
+                                <span class="text-[7px] uppercase tracking-widest text-stone-500 mb-1">Ivory Parchment • Gold Filigree</span>
+                            </div>
+                            <h3 class="font-cinzel text-base font-bold text-white group-hover:text-[#f3e5ab] transition">Royal Academy Diploma</h3>
+                            <p class="text-xs text-stone-400 mt-1 leading-relaxed">Traditional gold filigree frame on warm ivory parchment with embossed rosette seal.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-semibold text-[#d4af37]">
+                            <span>Open in Studio</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                        </div>
+                    </div>
+
+                    <!-- Preset 2: Executive Excellence Award -->
+                    <div onclick="loadPresetAndOpen('executive-award')" class="group cursor-pointer rounded-2xl bg-[#131718] border border-white/10 hover:border-[#d4af37]/60 p-4 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+                        <div>
+                            <div class="aspect-[1.414/1] rounded-xl paper-imperial-obsidian p-4 flex flex-col justify-between items-center text-center relative overflow-hidden mb-4">
+                                <div class="absolute inset-1.5 border border-[#d4af37]"></div>
+                                <span class="font-cinzel text-[8px] tracking-[0.2em] text-[#d4af37]/80 mt-1">AURELIA GLOBAL SUMMIT</span>
+                                <span class="font-cinzel text-xs font-bold text-[#f3e5ab]">EXECUTIVE EXCELLENCE</span>
+                                <span class="sig-allura text-2xl text-white">Julian Mercer</span>
+                                <span class="text-[7px] uppercase tracking-widest text-stone-400 mb-1">Imperial Obsidian • 24K Gold Foil</span>
+                            </div>
+                            <h3 class="font-cinzel text-base font-bold text-white group-hover:text-[#f3e5ab] transition">Executive Excellence Award</h3>
+                            <p class="text-xs text-stone-400 mt-1 leading-relaxed">Dramatic obsidian-emerald weave accented with luminous 24K gold foil typography.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-semibold text-[#d4af37]">
+                            <span>Open in Studio</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                        </div>
+                    </div>
+
+                    <!-- Preset 3: Mastery & Completion -->
+                    <div onclick="loadPresetAndOpen('mastery-completion')" class="group cursor-pointer rounded-2xl bg-[#131718] border border-white/10 hover:border-[#d4af37]/60 p-4 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+                        <div>
+                            <div class="aspect-[1.414/1] rounded-xl paper-guilloche-wave p-4 flex flex-col justify-between items-center text-center relative overflow-hidden mb-4">
+                                <div class="absolute inset-1.5 border-[3px] border-[#0f4c3a]"></div>
+                                <span class="font-cinzel text-[8px] tracking-[0.2em] text-stone-500 mt-1">INSTITUTE OF ARCHITECTURE</span>
+                                <span class="font-cinzel text-xs font-bold text-[#0f4c3a]">MASTERY & COMPLETION</span>
+                                <span class="sig-alex-brush text-2xl text-slate-900">Camille Laurent</span>
+                                <span class="text-[7px] uppercase tracking-widest text-stone-500 mb-1">Guilloche Security • Emerald</span>
+                            </div>
+                            <h3 class="font-cinzel text-base font-bold text-white group-hover:text-[#f3e5ab] transition">Mastery & Completion</h3>
+                            <p class="text-xs text-stone-400 mt-1 leading-relaxed">Banknote-grade guilloche security wave background paired with deep sovereign emerald.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-semibold text-[#d4af37]">
+                            <span>Open in Studio</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                        </div>
+                    </div>
+
+                    <!-- Preset 4: VIP Honorific Charter -->
+                    <div onclick="loadPresetAndOpen('vip-charter')" class="group cursor-pointer rounded-2xl bg-[#131718] border border-white/10 hover:border-[#d4af37]/60 p-4 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+                        <div>
+                            <div class="aspect-[1.414/1] rounded-xl paper-royal-marble p-4 flex flex-col justify-between items-center text-center relative overflow-hidden mb-4">
+                                <div class="absolute inset-1.5 border-2 border-[#1e3a8a]"></div>
+                                <span class="font-cinzel text-[8px] tracking-[0.2em] text-slate-500 mt-1">SOVEREIGN FELLOWSHIP</span>
+                                <span class="font-cinzel text-xs font-bold text-[#1e3a8a]">VIP HONORIFIC CHARTER</span>
+                                <span class="sig-pinyon text-2xl text-slate-900">Sebastian Thorne</span>
+                                <span class="text-[7px] uppercase tracking-widest text-slate-500 mb-1">Royal Marble • Corner Sash</span>
+                            </div>
+                            <h3 class="font-cinzel text-base font-bold text-white group-hover:text-[#f3e5ab] transition">VIP Honorific Charter</h3>
+                            <p class="text-xs text-stone-400 mt-1 leading-relaxed">Carrara marble finish with royal navy corner sashes and ceremonial crown crest.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-semibold text-[#d4af37]">
+                            <span>Open in Studio</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Craftsmanship Bento Grid -->
+        <section id="craft-section" class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-20">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs uppercase tracking-[0.28em] text-[#d4af37] font-semibold">Atelier Capabilities</span>
+                <h2 class="font-cinzel text-3xl sm:text-4xl font-bold text-white mt-2">Engineered for Distinction</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="rounded-2xl bg-[#121516] border border-white/10 p-6 space-y-3">
+                    <div class="w-11 h-11 rounded-xl bg-[#d4af37]/10 border border-[#d4af37]/30 flex items-center justify-center text-[#d4af37]">
+                        <i data-lucide="layers" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-cinzel text-base font-bold text-white">Guilloche & Gold Foil</h3>
+                    <p class="text-xs text-stone-400 leading-relaxed">Five archival paper stocks including banknote guilloche waves, ivory parchment, and imperial obsidian-gold.</p>
+                </div>
+
+                <div class="rounded-2xl bg-[#121516] border border-white/10 p-6 space-y-3">
+                    <div class="w-11 h-11 rounded-xl bg-[#d4af37]/10 border border-[#d4af37]/30 flex items-center justify-center text-[#d4af37]">
+                        <i data-lucide="feather" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-cinzel text-base font-bold text-white">Custom Writing & Titles</h3>
+                    <p class="text-xs text-stone-400 leading-relaxed">Full editorial control over institution headers, recipient calligraphy, multi-line citations, dates, and serial IDs.</p>
+                </div>
+
+                <div class="rounded-2xl bg-[#121516] border border-white/10 p-6 space-y-3">
+                    <div class="w-11 h-11 rounded-xl bg-[#d4af37]/10 border border-[#d4af37]/30 flex items-center justify-center text-[#d4af37]">
+                        <i data-lucide="signature" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-cinzel text-base font-bold text-white">Name → Signature Engine</h3>
+                    <p class="text-xs text-stone-400 leading-relaxed">Convert typed names into realistic fountain-pen calligraphy with swash flourishes, or hand-draw on the touch pad.</p>
+                </div>
+
+                <div class="rounded-2xl bg-[#121516] border border-white/10 p-6 space-y-3">
+                    <div class="w-11 h-11 rounded-xl bg-[#d4af37]/10 border border-[#d4af37]/30 flex items-center justify-center text-[#d4af37]">
+                        <i data-lucide="printer" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-cinzel text-base font-bold text-white">3x Print & PNG Export</h3>
+                    <p class="text-xs text-stone-400 leading-relaxed">Instant ultra-sharp 3x PNG rendering and full-bleed landscape PDF printing with zero interface clutter.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Minimal Luxury Footer -->
+        <footer class="border-t border-white/10 py-8 px-5 sm:px-8 text-center text-xs text-stone-500">
+            <span class="font-cinzel tracking-[0.25em] text-stone-400">AURELIA & CO.</span> — Bespoke Certificate Atelier
+        </footer>
+    </div>
+
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 2: FULL-SCREEN INTERACTIVE DESIGN STUDIO                         -->
+    <!-- ===================================================================== -->
+    <div id="page-studio" class="hidden min-h-screen lg:h-screen flex flex-col bg-[#0b0d0e] overflow-hidden">
+        
+        <!-- Studio Top Navigation Bar -->
+        <header class="no-print h-14 bg-[#111416] border-b border-white/10 px-4 sm:px-6 flex items-center justify-between shrink-0 z-30">
+            <div class="flex items-center gap-3 sm:gap-4">
+                <button onclick="backToAtelier()" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.12] border border-white/10 text-xs font-medium text-stone-200 transition cursor-pointer">
+                    <i data-lucide="arrow-left" class="w-3.5 h-3.5 text-[#d4af37]"></i>
+                    <span>Back to Atelier</span>
+                </button>
+                <div class="hidden sm:flex items-center gap-2 border-l border-white/10 pl-4">
+                    <span class="font-cinzel text-xs font-bold tracking-[0.2em] text-[#f3e5ab]">AURELIA STUDIO</span>
+                    <span class="text-[11px] text-stone-500">• Interactive Canvas</span>
+                </div>
+            </div>
+
+            <!-- Canvas Zoom & Fullscreen Controls -->
+            <div class="flex items-center gap-2">
+                <div class="hidden md:flex items-center bg-[#0a0c0d] border border-white/10 rounded-full px-2 py-1 gap-1">
+                    <button onclick="adjustZoom(-0.1)" class="p-1 text-stone-400 hover:text-white transition cursor-pointer" title="Zoom Out">
+                        <i data-lucide="zoom-out" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <span id="zoom-level-label" class="text-[11px] font-mono text-stone-300 px-1.5">100%</span>
+                    <button onclick="adjustZoom(0.1)" class="p-1 text-stone-400 hover:text-white transition cursor-pointer" title="Zoom In">
+                        <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+
+                <button onclick="openFullscreenModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.12] border border-white/10 text-xs font-medium text-stone-200 transition cursor-pointer">
+                    <i data-lucide="maximize-2" class="w-3.5 h-3.5 text-[#d4af37]"></i>
+                    <span class="hidden sm:inline">Preview Fullscreen</span>
+                </button>
+
+                <button onclick="downloadPNG()" class="gold-foil-btn text-[#0b0d0e] font-bold text-xs uppercase tracking-wider px-4 py-1.5 rounded-full flex items-center gap-1.5 cursor-pointer">
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                    <span>Export PNG</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Studio Main Body: Sleek Icon Dock + Collapsible Tool Drawer + Velvet Canvas Stage -->
+        <div class="flex-1 flex flex-col lg:flex-row relative overflow-hidden">
+
+            <!-- LEFT SLEEK TOOL DOCK (Buttons Only — Reveals Specific Drawer When Clicked) -->
+            <nav aria-label="Studio Tools" class="no-print bg-[#111416] border-b lg:border-b-0 lg:border-r border-white/10 flex lg:flex-col items-center justify-around lg:justify-start py-2 lg:py-4 px-2 lg:px-0 lg:w-[84px] shrink-0 gap-1.5 z-30">
+                
+                <button id="dock-btn-write" onclick="toggleToolDrawer('write')" class="dock-btn group flex flex-col items-center justify-center w-16 lg:w-[68px] py-2.5 rounded-xl text-stone-400 hover:text-white hover:bg-white/[0.06] transition cursor-pointer">
+                    <i data-lucide="pen-tool" class="w-5 h-5 mb-1 group-hover:text-[#d4af37] transition-colors"></i>
+                    <span class="text-[10px] font-medium tracking-wide text-center leading-tight">Writing<br>& Text</span>
+                </button>
+
+                <button id="dock-btn-paper" onclick="toggleToolDrawer('paper')" class="dock-btn group flex flex-col items-center justify-center w-16 lg:w-[68px] py-2.5 rounded-xl text-stone-400 hover:text-white hover:bg-white/[0.06] transition cursor-pointer">
+                    <i data-lucide="layers" class="w-5 h-5 mb-1 group-hover:text-[#d4af37] transition-colors"></i>
+                    <span class="text-[10px] font-medium tracking-wide text-center leading-tight">Paper &<br>Borders</span>
+                </button>
+
+                <button id="dock-btn-sign" onclick="toggleToolDrawer('sign')" class="dock-btn group flex flex-col items-center justify-center w-16 lg:w-[68px] py-2.5 rounded-xl text-stone-400 hover:text-white hover:bg-white/[0.06] transition cursor-pointer">
+                    <i data-lucide="signature" class="w-5 h-5 mb-1 group-hover:text-[#d4af37] transition-colors"></i>
+                    <span class="text-[10px] font-medium tracking-wide text-center leading-tight">Name →<br>Signature</span>
+                </button>
+
+                <button id="dock-btn-seal" onclick="toggleToolDrawer('seal')" class="dock-btn group flex flex-col items-center justify-center w-16 lg:w-[68px] py-2.5 rounded-xl text-stone-400 hover:text-white hover:bg-white/[0.06] transition cursor-pointer">
+                    <i data-lucide="award" class="w-5 h-5 mb-1 group-hover:text-[#d4af37] transition-colors"></i>
+                    <span class="text-[10px] font-medium tracking-wide text-center leading-tight">Seal &<br>Fonts</span>
+                </button>
+
+                <button id="dock-btn-export" onclick="toggleToolDrawer('export')" class="dock-btn group flex flex-col items-center justify-center w-16 lg:w-[68px] py-2.5 rounded-xl text-stone-400 hover:text-white hover:bg-white/[0.06] transition cursor-pointer">
+                    <i data-lucide="printer" class="w-5 h-5 mb-1 group-hover:text-[#d4af37] transition-colors"></i>
+                    <span class="text-[10px] font-medium tracking-wide text-center leading-tight">Export<br>& Print</span>
+                </button>
+
+            </nav>
+
+            <!-- COLLAPSIBLE FLOATING / DOCKED TOOL INSPECTOR DRAWER (Hidden until a tool button is clicked) -->
+            <aside id="studio-drawer" class="no-print hidden w-full lg:w-[370px] bg-[#14181a]/95 backdrop-blur-xl border-b lg:border-b-0 lg:border-r border-white/10 flex flex-col max-h-[55vh] lg:max-h-none lg:h-full z-20 shadow-2xl animate-drawer shrink-0">
+                
+                <!-- Drawer Header with Close '×' Button -->
+                <div class="px-5 py-3.5 border-b border-white/10 flex items-center justify-between bg-[#101315]">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-[#d4af37]"></span>
+                        <h2 id="drawer-title" class="font-cinzel text-xs font-bold uppercase tracking-[0.18em] text-[#f3e5ab]">Writing & Text</h2>
+                    </div>
+                    <button onclick="closeToolDrawer()" title="Collapse Panel" class="w-7 h-7 rounded-lg bg-white/[0.05] hover:bg-white/[0.15] text-stone-400 hover:text-white flex items-center justify-center transition cursor-pointer">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Drawer Scrollable Body -->
+                <div class="p-5 overflow-y-auto flex-1 space-y-5">
+
+                    <!-- ===================================================== -->
+                    <!-- DRAWER 1: WRITING & TEXT                              -->
+                    <!-- ===================================================== -->
+                    <div id="drawer-content-write" class="drawer-section hidden space-y-4">
+                        <div>
+                            <label class="block text-[11px] font-semibold uppercase tracking-wider text-stone-400 mb-2">Quick Certificate Title Presets</label>
+                            <div class="flex flex-wrap gap-1.5">
+                                <button type="button" onclick="applyPresetTitle('CERTIFICATE OF ACHIEVEMENT', 'This certificate is proudly presented to')" class="px-2.5 py-1 text-xs rounded-lg bg-white/[0.06] hover:bg-[#d4af37]/20 hover:text-[#f3e5ab] text-stone-300 border border-white/10 transition cursor-pointer">Achievement</button>
+                                <button type="button" onclick="applyPresetTitle('DIPLOMA OF HONORS', 'Be it known that')" class="px-2.5 py-1 text-xs rounded-lg bg-white/[0.06] hover:bg-[#d4af37]/20 hover:text-[#f3e5ab] text-stone-300 border border-white/10 transition cursor-pointer">Diploma</button>
+                                <button type="button" onclick="applyPresetTitle('EXECUTIVE EXCELLENCE', 'In sovereign recognition of leadership, awarded to')" class="px-2.5 py-1 text-xs rounded-lg bg-white/[0.06] hover:bg-[#d4af37]/20 hover:text-[#f3e5ab] text-stone-300 border border-white/10 transition cursor-pointer">Excellence</button>
+                                <button type="button" onclick="applyPresetTitle('CERTIFICATE OF COMPLETION', 'This certifies that')" class="px-2.5 py-1 text-xs rounded-lg bg-white/[0.06] hover:bg-[#d4af37]/20 hover:text-[#f3e5ab] text-stone-300 border border-white/10 transition cursor-pointer">Completion</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-stone-300 mb-1">Organization / Institution Header</label>
+                            <input type="text" id="input-org" oninput="updateCertificate()" class="w-full px-3.5 py-2 text-sm bg-[#0b0d0e] border border-white/15 rounded-xl text-white focus:outline-none focus:border-[#d4af37] transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-stone-300 mb-1">Certificate Main Title</label>
+                            <input type="text" id="input-title" oninput="updateCertificate()" class="w-full px-3.5 py-2 text-sm font-semibold bg-[#0b0d0e] border border-white/15 rounded-xl text-[#f3e5ab] focus:outline-none focus:border-[#d4af37] transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-stone-300 mb-1">Presentation Line</label>
+                            <input type="text" id="input-subtitle" oninput="updateCertificate()" class="w-full px-3.5 py-2 text-sm bg-[#0b0d0e] border border-white/15 rounded-xl text-white focus:outline-none focus:border-[#d4af37] transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-stone-300 mb-1">Recipient Full Name</label>
+                            <input type="text" id="input-recipient" oninput="updateCertificate()" class="w-full px-3.5 py-2.5 text-base font-semibold bg-[#1a1f1d] border border-[#d4af37]/40 rounded-xl text-white focus:outline-none focus:border-[#d4af37] transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-stone-300 mb-1">Citation / Custom Message</label>
+                            <textarea id="input-body" rows="3" oninput="updateCertificate()" class="w-full px-3.5 py-2 text-sm bg-[#0b0d0e] border border-white/15 rounded-xl text-stone-200 focus:outline-none focus:border-[#d4af37] transition resize-y"></textarea>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block text-xs font-medium text-stone-300 mb-1">Date</label>
+                                <input type="text" id="input-date" oninput="updateCertificate()" class="w-full px-3 py-2 text-xs bg-[#0b0d0e] border border-white/15 rounded-xl text-white focus:outline-none focus:border-[#d4af37]">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-stone-300 mb-1">Serial ID</label>
+                                <input type="text" id="input-id" oninput="updateCertificate()" class="w-full px-3 py-2 text-xs bg-[#0b0d0e] border border-white/15 rounded-xl text-white focus:outline-none focus:border-[#d4af37]">
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-t border-white/10 space-y-2.5">
+                            <span class="block text-[11px] font-semibold uppercase tracking-wider text-stone-400">Signatory Printed Names & Roles</span>
+                            <div class="grid grid-cols-2 gap-2">
+                                <input type="text" id="input-sig1-name" oninput="syncPrintedNameToSign(1)" placeholder="Left Printed Name" class="px-3 py-1.5 text-xs bg-[#0b0d0e] border border-white/15 rounded-lg text-white focus:outline-none focus:border-[#d4af37]">
+                                <input type="text" id="input-sig1-title" oninput="updateCertificate()" placeholder="Left Role/Title" class="px-3 py-1.5 text-xs bg-[#0b0d0e] border border-white/15 rounded-lg text-stone-300 focus:outline-none focus:border-[#d4af37]">
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <input type="text" id="input-sig2-name" oninput="syncPrintedNameToSign(2)" placeholder="Right Printed Name" class="px-3 py-1.5 text-xs bg-[#0b0d0e] border border-white/15 rounded-lg text-white focus:outline-none focus:border-[#d4af37]">
+                                <input type="text" id="input-sig2-title" oninput="updateCertificate()" placeholder="Right Role/Title" class="px-3 py-1.5 text-xs bg-[#0b0d0e] border border-white/15 rounded-lg text-stone-300 focus:outline-none focus:border-[#d4af37]">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ===================================================== -->
+                    <!-- DRAWER 2: BACKGROUND & PAPER                          -->
+                    <!-- ===================================================== -->
+                    <div id="drawer-content-paper" class="drawer-section hidden space-y-5">
+                        <div>
+                            <label class="block text-[11px] font-semibold uppercase tracking-wider text-stone-400 mb-2.5">Archival Certificate Paper</label>
+                            <div class="space-y-2">
+                                <button type="button" onclick="setPaperStock('paper-ivory-parchment')" id="paper-btn-paper-ivory-parchment" class="paper-opt-btn w-full p-2.5 rounded-xl border border-[#d4af37] bg-[#d4af37]/10 flex items-center gap-3 text-left transition cursor-pointer">
+                                    <span class="w-9 h-9 rounded-lg paper-ivory-parchment border border-amber-400/50 shrink-0"></span>
+                                    <div>
+                                        <div class="text-xs font-bold text-white">Ivory Parchment</div>
+                                        <div class="text-[11px] text-stone-400">Warm archival diploma grain</div>
+                                    </div>
+                                </button>
+
+                                <button type="button" onclick="setPaperStock('paper-guilloche-wave')" id="paper-btn-paper-guilloche-wave" class="paper-opt-btn w-full p-2.5 rounded-xl border border-white/10 bg-[#0b0d0e] hover:border-white/25 flex items-center gap-3 text-left transition cursor-pointer">
+                                    <span class="w-9 h-9 rounded-lg paper-guilloche-wave border border-stone-400/40 shrink-0"></span>
+                                    <div>
+                                        <div class="text-xs font-bold text-white">Guilloche Security Waves</div>
+                                        <div class="text-[11px] text-stone-400">Intricate banknote filigree pattern</div>
+                                    </div>
+                                </button>
+
+                                <button type="button" onclick="setPaperStock('paper-royal-marble')" id="paper-btn-paper-royal-marble" class="paper-opt-btn w-full p-2.5 rounded-xl border border-white/10 bg-[#0b0d0e] hover:border-white/25 flex items-center gap-3 text-left transition cursor-pointer">
+                                    <span class="w-9 h-9 rounded-lg paper-royal-marble border border-stone-400/40 shrink-0"></span>
+                                    <div>
+                                        <div class="text-xs font-bold text-white">Royal Carrara Marble</div>
+                                        <div class="text-[11px] text-stone-400">Luminous alabaster stone veins</div>
+                                    </div>
+                                </button>
+
+                                <button type="button" onclick="setPaperStock('paper-vintage-linen')" id="paper-btn-paper-vintage-linen" class="paper-opt-btn w-full p-2.5 rounded-xl border border-white/10 bg-[#0b0d0e] hover:border-white/25 flex items-center gap-3 text-left transition cursor-pointer">
+                                    <span class="w-9 h-9 rounded-lg paper-vintage-linen border border-amber-500/40 shrink-0"></span>
+                                    <div>
+                                        <div class="text-xs font-bold text-white">Vintage Woven Linen</div>
+                                        <div class="text-[11px] text-stone-400">Heritage warm cream weave</div>
+                                    </div>
+                                </button>
+
+                                <button type="button" onclick="setPaperStock('paper-imperial-obsidian')" id="paper-btn-paper-imperial-obsidian" class="paper-opt-btn w-full p-2.5 rounded-xl border border-white/10 bg-[#0b0d0e] hover:border-white/25 flex items-center gap-3 text-left transition cursor-pointer">
+                                    <span class="w-9 h-9 rounded-lg paper-imperial-obsidian border border-[#d4af37]/60 shrink-0"></span>
+                                    <div>
+                                        <div class="text-xs font-bold text-[#f3e5ab]">Imperial Obsidian-Gold</div>
+                                        <div class="text-[11px] text-stone-400">Noir luxury edition with gold ink</div>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Watermark Crest Toggle -->
+                        <label class="flex items-center justify-between p-3 rounded-xl bg-[#0b0d0e] border border-white/10 cursor-pointer">
+                            <span class="text-xs font-medium text-stone-200">Center Security Crest Watermark</span>
+                            <input type="checkbox" id="watermark-toggle" checked onchange="toggleWatermark()" class="w-4 h-4 accent-[#d4af37] cursor-pointer">
+                        </label>
+
+                        <!-- Ornate Border Frames -->
+                        <div>
+                            <label class="block text-[11px] font-semibold uppercase tracking-wider text-stone-400 mb-2.5">Ornate Border Frame</label>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button type="button" onclick="setBorderFrame('classic-filigree')" id="border-btn-classic-filigree" class="border-opt-btn p-2.5 rounded-xl border border-[#d4af37] bg-[#d4af37]/10 text-left transition cursor-pointer">
+                                    <div class="text-xs font-bold text-white">Classic Gold Filigree</div>
+                                    <div class="text-[10px] text-stone-400 mt-0.5">Corner flourishes</div>
+                                </button>
+                                <button type="button" onclick="setBorderFrame('royal-sash')" id="border-btn-royal-sash" class="border-opt-btn p-2.5 rounded-xl border border-white/10 bg-[#0b0d0e] hover:border-white/25 text-left transition cursor-pointer">
+                                    <div class="text-xs font-bold text-white">Royal Corner Sash</div>
+                                    <div class="text-[10px] text-stone-400 mt-0.5">Ceremonial ribbons</div>
+                                </button>
+                                <button type="button" onclick="setBorderFrame('academic-double')" id="border-btn-academic-double" class="border-opt-btn p-2.5 rounded-xl border border-white/10 bg-[#0b0d0e] hover:border-white/25 text-left transition cursor-pointer">
+                                    <div class="text-xs font-bold text-white">Academic Double-Rule</div>
+                                    <div class="text-[10px] text-stone-400 mt-0.5">Guilloche inner trim</div>
+                                </button>
+                                <button type="button" onclick="setBorderFrame('art-deco')" id="border-btn-art-deco" class="border-opt-btn p-2.5 rounded-xl border border-white/10 bg-[#0b0d0e] hover:border-white/25 text-left transition cursor-pointer">
+                                    <div class="text-xs font-bold text-white">Modern Art Deco</div>
+                                    <div class="text-[10px] text-stone-400 mt-0.5">Stepped geometric lines</div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Foil / Accent Color Swatches -->
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <label class="block text-[11px] font-semibold uppercase tracking-wider text-stone-400">Foil & Frame Accent</label>
+                                <input type="color" id="accent-color-input" value="#b48a3e" oninput="setAccentColor(this.value)" class="w-6 h-6 rounded cursor-pointer bg-transparent border-0">
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <button type="button" onclick="setAccentColor('#b48a3e')" class="w-8 h-8 rounded-full bg-[#b48a3e] ring-2 ring-offset-2 ring-offset-[#14181a] ring-[#d4af37] cursor-pointer" title="24K Antique Gold"></button>
+                                <button type="button" onclick="setAccentColor('#d4af37')" class="w-8 h-8 rounded-full bg-[#d4af37] cursor-pointer" title="Luminous Gold Foil"></button>
+                                <button type="button" onclick="setAccentColor('#0f4c3a')" class="w-8 h-8 rounded-full bg-[#0f4c3a] cursor-pointer" title="Sovereign Emerald"></button>
+                                <button type="button" onclick="setAccentColor('#1e3a8a')" class="w-8 h-8 rounded-full bg-[#1e3a8a] cursor-pointer" title="Royal Navy"></button>
+                                <button type="button" onclick="setAccentColor('#7f1d1d')" class="w-8 h-8 rounded-full bg-[#7f1d1d] cursor-pointer" title="Imperial Crimson"></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ===================================================== -->
+                    <!-- DRAWER 3: NAME → SIGNATURE CONVERTER ENGINE           -->
+                    <!-- ===================================================== -->
+                    <div id="drawer-content-sign" class="drawer-section hidden space-y-4">
+                        
+                        <!-- Target Signatory Switcher -->
+                        <div class="grid grid-cols-2 gap-1.5 bg-[#0b0d0e] p-1 rounded-xl border border-white/10">
+                            <button type="button" id="sig-target-1" onclick="selectSignatoryTarget(1)" class="py-2 px-2.5 text-xs font-semibold rounded-lg bg-[#d4af37] text-[#0b0d0e] transition cursor-pointer">
+                                Left Signatory (#1)
+                            </button>
+                            <button type="button" id="sig-target-2" onclick="selectSignatoryTarget(2)" class="py-2 px-2.5 text-xs font-medium rounded-lg text-stone-400 hover:text-white transition cursor-pointer">
+                                Right Signatory (#2)
+                            </button>
+                        </div>
+
+                        <!-- Type Name vs Hand-Draw Pad Mode Switch -->
+                        <div class="grid grid-cols-2 gap-1.5 bg-[#0b0d0e] p-1 rounded-xl border border-white/10">
+                            <button type="button" id="sig-tab-type" onclick="switchSignatureMode('type')" class="py-1.5 px-2 text-xs font-semibold rounded-lg bg-white/10 text-[#f3e5ab] transition cursor-pointer">
+                                Type Name → Sign
+                            </button>
+                            <button type="button" id="sig-tab-draw" onclick="switchSignatureMode('draw')" class="py-1.5 px-2 text-xs font-medium rounded-lg text-stone-400 hover:text-white transition cursor-pointer">
+                                Hand-Draw Pad
+                            </button>
+                        </div>
+
+                        <!-- SUB-MODE A: TYPE NAME TO CONVERT INTO SIGNATURE -->
+                        <div id="sig-panel-type" class="space-y-4">
+                            <div>
+                                <div class="flex items-center justify-between mb-1">
+                                    <label class="text-xs font-medium text-stone-300">Enter Name to Sign</label>
+                                    <button type="button" onclick="formatAsInitials()" class="text-[11px] text-[#d4af37] hover:underline cursor-pointer">Initials (e.g. V. Sterling)</button>
+                                </div>
+                                <input type="text" id="sig-name-input" oninput="onSignatureTextChange()" placeholder="Type name to convert..." class="w-full px-3.5 py-2.5 text-sm font-medium bg-[#0b0d0e] border border-[#d4af37]/40 rounded-xl text-white focus:outline-none focus:border-[#d4af37]">
+                            </div>
+
+                            <!-- Live Ink Specimen Box -->
+                            <div class="p-4 rounded-xl bg-[#faf7f0] border border-[#d4af37]/40 flex flex-col items-center justify-center min-h-[88px] relative overflow-hidden">
+                                <span class="absolute top-1.5 left-2.5 text-[9px] uppercase tracking-widest text-stone-400 font-semibold">Calligraphy Specimen</span>
+                                <div id="sig-specimen-text" class="sig-great-vibes text-3xl text-[#0f172a] select-none transition-all">
+                                    Lord A. Cavendish
+                                </div>
+                                <svg id="sig-specimen-swash" class="w-36 h-3 mt-0.5 text-[#0f172a] opacity-80" viewBox="0 0 200 16" fill="none">
+                                    <path d="M5 12 C 65 3, 135 3, 195 10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+
+                            <!-- 6 Calligraphy Signature Fonts -->
+                            <div>
+                                <label class="block text-[11px] font-semibold uppercase tracking-wider text-stone-400 mb-2">Calligraphy Style (6 Fonts)</label>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button type="button" onclick="setSigFont('sig-great-vibes')" data-sfont="sig-great-vibes" class="sfont-btn p-2 rounded-xl border border-[#d4af37] bg-[#d4af37]/15 text-center transition cursor-pointer">
+                                        <div class="sig-great-vibes text-2xl text-white leading-tight">Signature</div>
+                                        <div class="text-[10px] text-stone-400">Great Vibes</div>
+                                    </button>
+                                    <button type="button" onclick="setSigFont('sig-alex-brush')" data-sfont="sig-alex-brush" class="sfont-btn p-2 rounded-xl border border-white/10 bg-[#0b0d0e] hover:border-white/25 text-center transition cursor-pointer">
+                                        <div class="sig-alex-brush text-2xl text-white leading-tight">Signature</div>
+                                        <div class="text-[10px] text-stone-400">Alex Brush</div>
+                                    </button>
+                                    <button type="button" onclick="setSigFont('sig-allura')" data-sfont="sig-allura" class="sfont-btn p-2 rounded-xl border border-white/10 bg-[#0b0d0e] hover:border-white/25 text-center transition cursor-pointer">
+                                        <div class="sig-allura text-2xl text-white leading-tight">Signature</div>
+                                        <div class="text-[10px] text-stone-400">Allura</div>
+                                    </button>
+                                    <button type="button" onclick="setSigFont('sig-sacramento')" data-sfont="sig-sacramento" class="sfont-btn p-2 rounded-xl border border-white/10 bg-[#0b0d0e] hover:border-white/25 text-center transition cursor-pointer">
+                                        <div class="sig-sacramento text-2xl text-white leading-tight">Signature</div>
+                                        <div class="text-[10px] text-stone-400">Sacramento</div>
+                                    </button>
+                                    <button type="button" onclick="setSigFont('sig-pinyon')" data-sfont="sig-pinyon" class="sfont-btn p-2 rounded-xl border border-white/10 bg-[#0b0d0e] hover:border-white/25 text-center transition cursor-pointer">
+                                        <div class="sig-pinyon text-2xl text-white leading-tight">Signature</div>
+                                        <div class="text-[10px] text-stone-400">Pinyon Script</div>
+                                    </button>
+                                    <button type="button" onclick="setSigFont('sig-haviland')" data-sfont="sig-haviland" class="sfont-btn p-2 rounded-xl border border-white/10 bg-[#0b0d0e] hover:border-white/25 text-center transition cursor-pointer">
+                                        <div class="sig-haviland text-2xl text-white leading-tight">Signature</div>
+                                        <div class="text-[10px] text-stone-400">Mr De Haviland</div>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Fountain Pen Ink Colors -->
+                            <div>
+                                <label class="block text-[11px] font-semibold uppercase tracking-wider text-stone-400 mb-2">Fountain Pen Ink</label>
+                                <div class="flex items-center gap-3">
+                                    <button type="button" onclick="setSigInk('#0f172a')" class="w-8 h-8 rounded-full bg-[#0f172a] border-2 border-white/40 hover:scale-105 transition cursor-pointer" title="Midnight Black"></button>
+                                    <button type="button" onclick="setSigInk('#1e3a8a')" class="w-8 h-8 rounded-full bg-[#1e3a8a] border-2 border-white/40 hover:scale-105 transition cursor-pointer" title="Royal Navy"></button>
+                                    <button type="button" onclick="setSigInk('#b48a3e')" class="w-8 h-8 rounded-full bg-[#b48a3e] border-2 border-white/40 hover:scale-105 transition cursor-pointer" title="Imperial Gold"></button>
+                                    <button type="button" onclick="setSigInk('#881337')" class="w-8 h-8 rounded-full bg-[#881337] border-2 border-white/40 hover:scale-105 transition cursor-pointer" title="Crimson Ink"></button>
+                                </div>
+                            </div>
+
+                            <!-- Slant Angle & Font Size Sliders -->
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <div class="flex justify-between text-[11px] text-stone-300 mb-1">
+                                        <span>Slant Angle</span>
+                                        <span id="sig-slant-readout" class="text-[#d4af37]">-6°</span>
+                                    </div>
+                                    <input type="range" id="sig-slant-range" min="-18" max="10" value="-6" oninput="onSigSlidersChange()" class="w-full accent-[#d4af37] cursor-pointer">
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-[11px] text-stone-300 mb-1">
+                                        <span>Font Size</span>
+                                        <span id="sig-size-readout" class="text-[#d4af37]">100%</span>
+                                    </div>
+                                    <input type="range" id="sig-size-range" min="75" max="140" value="100" oninput="onSigSlidersChange()" class="w-full accent-[#d4af37] cursor-pointer">
+                                </div>
+                            </div>
+
+                            <!-- Decorative Pen Swash Flourish Toggle -->
+                            <label class="flex items-center justify-between p-2.5 rounded-xl bg-[#0b0d0e] border border-white/10 cursor-pointer">
+                                <span class="text-xs font-medium text-stone-200">Decorative Pen Swash Flourish</span>
+                                <input type="checkbox" id="sig-swash-check" checked onchange="toggleSigSwash()" class="w-4 h-4 accent-[#d4af37] cursor-pointer">
+                            </label>
+                        </div>
+
+                        <!-- SUB-MODE B: HAND-DRAW SIGNATURE PAD -->
+                        <div id="sig-panel-draw" class="hidden space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs text-stone-300">Sign with mouse or touch below</span>
+                                <button type="button" onclick="clearHandDrawPad()" class="text-xs text-rose-400 hover:underline cursor-pointer">Clear Pad</button>
+                            </div>
+                            <div class="rounded-xl bg-[#faf7f0] border-2 border-dashed border-[#d4af37]/60 overflow-hidden">
+                                <canvas id="hand-draw-canvas" width="340" height="145" class="w-full h-[145px] block touch-none cursor-crosshair"></canvas>
+                            </div>
+                            <button type="button" onclick="applyHandDrawnSignature()" class="w-full gold-foil-btn text-[#0b0d0e] font-bold text-xs uppercase tracking-wider py-2.5 rounded-xl cursor-pointer">
+                                Apply Hand-Drawn Signature
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <!-- ===================================================== -->
+                    <!-- DRAWER 4: SEAL & TYPOGRAPHY                           -->
+                    <!-- ===================================================== -->
+                    <div id="drawer-content-seal" class="drawer-section hidden space-y-5">
+                        <div>
+                            <label class="block text-[11px] font-semibold uppercase tracking-wider text-stone-400 mb-2.5">Official Gold Foil Emblem Seal</label>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button type="button" onclick="setEmblemSeal('rosette')" id="seal-opt-rosette" class="seal-opt-btn p-2.5 rounded-xl border border-[#d4af37] bg-[#d4af37]/10 text-left transition cursor-pointer">
+                                    <div class="text-xs font-bold text-white">Embossed Rosette</div>
+                                    <div class="text-[10px] text-stone-400">Dual ceremonial ribbons</div>
+                                </button>
+                                <button type="button" onclick="setEmblemSeal('crown')" id="seal-opt-crown" class="seal-opt-btn p-2.5 rounded-xl border border-white/10 bg-[#0b0d0e] hover:border-white/25 text-left transition cursor-pointer">
+                                    <div class="text-xs font-bold text-white">Royal Crown Crest</div>
+                                    <div class="text-[10px] text-stone-400">Sovereign heraldic star</div>
+                                </button>
+                                <button type="button" onclick="setEmblemSeal('laurel')" id="seal-opt-laurel" class="seal-opt-btn p-2.5 rounded-xl border border-white/10 bg-[#0b0d0e] hover:border-white/25 text-left transition cursor-pointer">
+                                    <div class="text-xs font-bold text-white">Academic Laurel</div>
+                                    <div class="text-[10px] text-stone-400">Classical wreath medallion</div>
+                                </button>
+                                <button type="button" onclick="setEmblemSeal('monogram')" id="seal-opt-monogram" class="seal-opt-btn p-2.5 rounded-xl border border-white/10 bg-[#0b0d0e] hover:border-white/25 text-left transition cursor-pointer">
+                                    <div class="text-xs font-bold text-white">Minimalist Monogram</div>
+                                    <div class="text-[10px] text-stone-400">Double-ring atelier stamp</div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-semibold uppercase tracking-wider text-stone-400 mb-2.5">Editorial Typography Pairing</label>
+                            <div class="space-y-2">
+                                <button type="button" onclick="setTypographyPairing('imperial')" id="typo-opt-imperial" class="typo-opt-btn w-full p-3 rounded-xl border border-[#d4af37] bg-[#d4af37]/10 flex items-center justify-between text-left transition cursor-pointer">
+                                    <div>
+                                        <div class="font-cinzel text-xs font-bold text-white">Imperial Atelier</div>
+                                        <div class="text-[11px] text-stone-400">Cinzel + Great Vibes + Cormorant</div>
+                                    </div>
+                                    <span class="sig-great-vibes text-2xl text-[#d4af37]">Aa</span>
+                                </button>
+                                <button type="button" onclick="setTypographyPairing('sovereign')" id="typo-opt-sovereign" class="typo-opt-btn w-full p-3 rounded-xl border border-white/10 bg-[#0b0d0e] hover:border-white/25 flex items-center justify-between text-left transition cursor-pointer">
+                                    <div>
+                                        <div class="font-cormorant text-sm font-bold text-white">Sovereign Editorial</div>
+                                        <div class="text-[11px] text-stone-400">Cormorant Garamond Italic</div>
+                                    </div>
+                                    <span class="font-cormorant italic text-2xl text-stone-300">Aa</span>
+                                </button>
+                                <button type="button" onclick="setTypographyPairing('modern-luxe')" id="typo-opt-modern-luxe" class="typo-opt-btn w-full p-3 rounded-xl border border-white/10 bg-[#0b0d0e] hover:border-white/25 flex items-center justify-between text-left transition cursor-pointer">
+                                    <div>
+                                        <div class="font-inter text-xs font-bold text-white">Modern Executive</div>
+                                        <div class="text-[11px] text-stone-400">Cinzel Headers + Clean Sans</div>
+                                    </div>
+                                    <span class="font-inter font-bold text-lg text-stone-300">Aa</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ===================================================== -->
+                    <!-- DRAWER 5: EXPORT & PRINT                              -->
+                    <!-- ===================================================== -->
+                    <div id="drawer-content-export" class="drawer-section hidden space-y-4">
+                        <div class="p-4 rounded-xl bg-[#0b0d0e] border border-white/10 space-y-2">
+                            <div class="text-xs font-bold text-[#f3e5ab]">3x Ultra-Sharp PNG Image</div>
+                            <p class="text-[11px] text-stone-400 leading-relaxed">Renders your certificate at 300% resolution with all calligraphy signatures, paper grain, and gold foil borders intact.</p>
+                            <button type="button" onclick="downloadPNG()" class="w-full mt-2 gold-foil-btn text-[#0b0d0e] font-bold text-xs uppercase tracking-wider py-3 rounded-xl flex items-center justify-center gap-2 cursor-pointer">
+                                <i data-lucide="download" class="w-4 h-4"></i>
+                                <span>Download 3x High-Res PNG</span>
+                            </button>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-[#0b0d0e] border border-white/10 space-y-2">
+                            <div class="text-xs font-bold text-white">Archival Print / Save as PDF</div>
+                            <p class="text-[11px] text-stone-400 leading-relaxed">Opens your browser's full-bleed landscape print dialog so you can print directly or save as a vector-crisp PDF.</p>
+                            <button type="button" onclick="window.print()" class="w-full mt-2 py-3 px-4 rounded-xl bg-white/[0.08] hover:bg-white/[0.15] border border-white/15 text-white font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition cursor-pointer">
+                                <i data-lucide="printer" class="w-4 h-4 text-[#d4af37]"></i>
+                                <span>Print / Save as PDF</span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </aside>
+
+            <!-- CENTER VELVET STUDIO CANVAS STAGE -->
+            <main id="studio-canvas-stage" class="flex-1 studio-desk-bg p-4 sm:p-8 lg:p-10 flex flex-col items-center justify-center overflow-auto relative">
+                
+                <!-- Subtle Helper Hint when Drawer is Closed -->
+                <div id="studio-hint-pill" class="no-print mb-4 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[11px] text-stone-400">
+                    <i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5 text-[#d4af37]"></i>
+                    <span>Select any tool on the left dock to customize writing, paper, or signatures</span>
+                </div>
+
+                <!-- THE LIVE CERTIFICATE CANVAS -->
+                <div id="certificate-canvas" class="certificate-wrapper relative paper-ivory-parchment shadow-[0_35px_90px_rgba(0,0,0,0.9)] rounded-[2px] overflow-hidden select-none flex flex-col justify-between p-[4.5%]">
+                    
+                    <!-- Center Security Crest Watermark -->
+                    <div id="cert-watermark" class="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.055]">
+                        <svg class="w-[46cqw] h-[46cqw]" viewBox="0 0 200 200" fill="none">
+                            <circle cx="100" cy="100" r="90" stroke="#b48a3e" stroke-width="2" stroke-dasharray="4 3"/>
+                            <circle cx="100" cy="100" r="76" stroke="#b48a3e" stroke-width="1.5"/>
+                            <circle cx="100" cy="100" r="62" stroke="#b48a3e" stroke-width="1" stroke-dasharray="2 2"/>
+                            <polygon points="100,28 117,76 168,76 127,106 142,155 100,125 58,155 73,106 32,76 83,76" stroke="#b48a3e" stroke-width="2" fill="none"/>
+                        </svg>
+                    </div>
+
+                    <!-- Dynamic Ornate Border Layer -->
+                    <div id="cert-border-layer" class="pointer-events-none absolute inset-0"></div>
+
+                    <!-- Inner Certificate Content -->
+                    <div class="relative z-10 flex-1 flex flex-col items-center justify-between text-center px-[5%] py-[2.2%]">
+                        
+                        <!-- Top Header -->
+                        <div class="w-full space-y-[0.75cqw] mt-[0.8cqw]">
+                            <div id="cert-org-display" class="cert-org font-cinzel font-semibold uppercase opacity-80">
+                                OXFORD ROYAL CONSERVATORY
+                            </div>
+                            <h2 id="cert-title-display" class="cert-title font-cinzel font-bold uppercase text-[#b48a3e]">
+                                DIPLOMA OF HONORS
+                            </h2>
+                            <div class="flex items-center justify-center gap-3 pt-[0.25cqw]">
+                                <span id="cert-div-left" class="h-[1.5px] w-[8cqw] bg-[#b48a3e]/60"></span>
+                                <span id="cert-div-diamond" class="w-[0.6cqw] h-[0.6cqw] rotate-45 bg-[#b48a3e]"></span>
+                                <span id="cert-div-right" class="h-[1.5px] w-[8cqw] bg-[#b48a3e]/60"></span>
+                            </div>
+                        </div>
+
+                        <!-- Middle Presentation & Recipient -->
+                        <div class="w-full my-auto space-y-[1cqw]">
+                            <p id="cert-subtitle-display" class="cert-subtitle font-cormorant italic opacity-80">
+                                Be it known that
+                            </p>
+
+                            <div class="px-[4%]">
+                                <div id="cert-recipient-display" class="cert-recipient sig-great-vibes py-[0.15cqw] break-words">
+                                    Lady Victoria Sterling
+                                </div>
+                                <div id="cert-recipient-line" class="mx-auto mt-[0.25cqw] h-[1px] w-[54%] bg-current opacity-25"></div>
+                            </div>
+
+                            <p id="cert-body-display" class="cert-body font-cormorant max-w-[78%] mx-auto whitespace-pre-line opacity-90">
+                                Has fulfilled all sovereign requirements in Classical & Modern Architectural Synthesis with Summa Cum Laude distinction, demonstrating exemplary scholarship and artistic mastery.
+                            </p>
+                        </div>
+
+                        <!-- Bottom Signatories & Gold Seal -->
+                        <div class="w-full pt-[0.8cqw]">
+                            <div class="grid grid-cols-3 items-end gap-[2cqw] px-[2%]">
+                                
+                                <!-- Left Signatory -->
+                                <div class="flex flex-col items-center">
+                                    <div class="flex flex-col items-center justify-end min-h-[3.3cqw] mb-[0.2cqw]">
+                                        <div id="cert-sig1-script" class="sig-great-vibes text-[2.45cqw] text-[#0f172a] leading-none" style="transform: rotate(-6deg);">
+                                            Lord A. Cavendish
+                                        </div>
+                                        <img id="cert-sig1-img" class="hidden max-h-[3.5cqw] object-contain" alt="Left Signature">
+                                        <svg id="cert-sig1-swash" class="w-[11cqw] h-[0.65cqw] text-[#0f172a] opacity-75 mt-[0.1cqw]" viewBox="0 0 200 16" fill="none">
+                                            <path d="M5 12 C 65 3, 135 3, 195 10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                                        </svg>
+                                    </div>
+                                    <div class="w-full max-w-[18cqw] border-t border-current/35 pt-[0.35cqw]">
+                                        <div id="cert-sig1-name" class="cert-sig-name font-cinzel font-semibold">Lord A. Cavendish</div>
+                                        <div id="cert-sig1-title" class="cert-sig-title opacity-70">Chancellor</div>
+                                    </div>
+                                </div>
+
+                                <!-- Center Seal & Date -->
+                                <div class="flex flex-col items-center justify-end">
+                                    <div id="cert-seal-box" class="cert-seal-size flex items-center justify-center mb-[0.45cqw]"></div>
+                                    <div id="cert-date-display" class="cert-meta font-cormorant font-semibold">
+                                        November 27, 2026
+                                    </div>
+                                    <div id="cert-id-display" class="text-[0.8cqw] opacity-55 tracking-widest mt-[0.1cqw]">
+                                        NO. AUR-2026-091
+                                    </div>
+                                </div>
+
+                                <!-- Right Signatory -->
+                                <div class="flex flex-col items-center">
+                                    <div class="flex flex-col items-center justify-end min-h-[3.3cqw] mb-[0.2cqw]">
+                                        <div id="cert-sig2-script" class="sig-allura text-[2.45cqw] text-[#0f172a] leading-none" style="transform: rotate(-6deg);">
+                                            Eleanor Vance
+                                        </div>
+                                        <img id="cert-sig2-img" class="hidden max-h-[3.5cqw] object-contain" alt="Right Signature">
+                                        <svg id="cert-sig2-swash" class="w-[11cqw] h-[0.65cqw] text-[#0f172a] opacity-75 mt-[0.1cqw]" viewBox="0 0 200 16" fill="none">
+                                            <path d="M5 12 C 65 3, 135 3, 195 10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                                        </svg>
+                                    </div>
+                                    <div class="w-full max-w-[18cqw] border-t border-current/35 pt-[0.35cqw]">
+                                        <div id="cert-sig2-name" class="cert-sig-name font-cinzel font-semibold">Prof. Eleanor Vance</div>
+                                        <div id="cert-sig2-title" class="cert-sig-title opacity-70">Dean of Fellows</div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </main>
+
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- FULLSCREEN PREVIEW MODAL                                              -->
+    <!-- ===================================================================== -->
+    <div id="fullscreen-modal" class="no-print hidden fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex flex-col items-center justify-center p-4 sm:p-8">
+        <button onclick="closeFullscreenModal()" class="absolute top-5 right-5 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold uppercase tracking-wider transition cursor-pointer">
+            <i data-lucide="x" class="w-4 h-4 text-[#d4af37]"></i>
+            <span>Close Preview</span>
+        </button>
+        <div id="fullscreen-clone-target" class="w-full max-w-5xl flex items-center justify-center"></div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TOAST NOTIFICATION                                                    -->
+    <!-- ===================================================================== -->
+    <div id="toast" class="no-print fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-[#14181a] border border-[#d4af37]/40 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5">
+        <i data-lucide="sparkles" class="w-4 h-4 text-[#d4af37]"></i>
+        <span id="toast-msg">Ready</span>
+    </div>
+
+    <script>
+        // =========================================================================
+        // APPLICATION STATE & CURATED TEMPLATE PRESETS
+        // =========================================================================
+        const studioState = {
+            activeDrawer: null,
+            zoom: 1,
+            paperStock: 'paper-ivory-parchment',
+            borderFrame: 'classic-filigree',
+            accentColor: '#b48a3e',
+            sealType: 'rosette',
+            typoPairing: 'imperial',
+            activeSignatory: 1,
+            signatures: {
+                1: {
+                    mode: 'type',
+                    text: 'Lord A. Cavendish',
+                    font: 'sig-great-vibes',
+                    ink: '#0f172a',
+                    slant: -6,
+                    size: 100,
+                    swash: true,
+                    drawnUrl: null
+                },
+                2: {
+                    mode: 'type',
+                    text: 'Eleanor Vance',
+                    font: 'sig-allura',
+                    ink: '#0f172a',
+                    slant: -6,
+                    size: 100,
+                    swash: true,
+                    drawnUrl: null
+                }
+            }
+        };
+
+        const TEMPLATES = {
+            'royal-diploma': {
+                org: 'OXFORD ROYAL CONSERVATORY',
+                title: 'DIPLOMA OF HONORS',
+                subtitle: 'Be it known that',
+                recipient: 'Lady Victoria Sterling',
+                body: 'Has fulfilled all sovereign requirements in Classical & Modern Architectural Synthesis with Summa Cum Laude distinction, demonstrating exemplary scholarship and artistic mastery.',
+                date: 'November 27, 2026',
+                id: 'NO. AUR-2026-091',
+                sig1Name: 'Lord A. Cavendish',
+                sig1Title: 'Chancellor',
+                sig2Name: 'Prof. Eleanor Vance',
+                sig2Title: 'Dean of Fellows',
+                sig1Sign: 'Lord A. Cavendish',
+                sig2Sign: 'Eleanor Vance',
+                paper: 'paper-ivory-parchment',
+                border: 'classic-filigree',
+                accent: '#b48a3e',
+                seal: 'rosette',
+                ink: '#0f172a'
+            },
+            'executive-award': {
+                org: 'AURELIA GLOBAL LEADERSHIP SUMMIT',
+                title: 'EXECUTIVE EXCELLENCE AWARD',
+                subtitle: 'In sovereign recognition of visionary leadership, presented to',
+                recipient: 'Julian Alexander Mercer',
+                body: 'For extraordinary strategic stewardship, global innovation, and enduring contributions to international enterprise during the 2026 Executive Assembly.',
+                date: 'November 27, 2026',
+                id: 'NO. EXEC-2026-404',
+                sig1Name: 'Henrik Lindqvist',
+                sig1Title: 'Chairman of the Board',
+                sig2Name: 'Claire Moreau',
+                sig2Title: 'Managing Partner',
+                sig1Sign: 'Henrik Lindqvist',
+                sig2Sign: 'Claire Moreau',
+                paper: 'paper-imperial-obsidian',
+                border: 'art-deco',
+                accent: '#d4af37',
+                seal: 'crown',
+                ink: '#f3e5ab'
+            },
+            'mastery-completion': {
+                org: 'SWISS INSTITUTE OF DESIGN & ARCHITECTURE',
+                title: 'CERTIFICATE OF MASTERY',
+                subtitle: 'This certifies that',
+                recipient: 'Camille Laurent',
+                body: 'Has successfully completed the Postgraduate Fellowship in Computational Design & Sustainable Urbanism, achieving distinction across all studio evaluations.',
+                date: 'November 27, 2026',
+                id: 'NO. SIDA-2026-718',
+                sig1Name: 'Dr. Lukas Weber',
+                sig1Title: 'Director of Studies',
+                sig2Name: 'Sofia Conti',
+                sig2Title: 'Lead Fellow',
+                sig1Sign: 'Lukas Weber',
+                sig2Sign: 'Sofia Conti',
+                paper: 'paper-guilloche-wave',
+                border: 'academic-double',
+                accent: '#0f4c3a',
+                seal: 'laurel',
+                ink: '#0f4c3a'
+            },
+            'vip-charter': {
+                org: 'THE SOVEREIGN FELLOWSHIP OF ARTS',
+                title: 'VIP HONORIFIC CHARTER',
+                subtitle: 'By decree of the High Council, inducted as Lifetime Patron',
+                recipient: 'Sebastian Thorne',
+                body: 'Granted full privileges, ceremonial honors, and permanent registry within the Sovereign Fellowship in appreciation of distinguished patronage.',
+                date: 'November 27, 2026',
+                id: 'NO. VIP-2026-007',
+                sig1Name: 'Arthur Pendelton',
+                sig1Title: 'Grand Marshal',
+                sig2Name: 'Beatrice Kensington',
+                sig2Title: 'Keeper of the Seal',
+                sig1Sign: 'Arthur Pendelton',
+                sig2Sign: 'Beatrice Kensington',
+                paper: 'paper-royal-marble',
+                border: 'royal-sash',
+                accent: '#1e3a8a',
+                seal: 'crown',
+                ink: '#1e3a8a'
+            }
+        };
+
+        // Initialize on Load
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            applyTemplateData('royal-diploma');
+            initHandDrawPad();
+        });
+
+        // =========================================================================
+        // MULTI-PAGE NAVIGATION (PAGE 1 LANDING <-> PAGE 2 DESIGN STUDIO)
+        // =========================================================================
+        function openStudio() {
+            document.getElementById('page-landing').classList.add('hidden');
+            document.getElementById('page-studio').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'instant' });
+            lucide.createIcons();
+        }
+
+        function backToAtelier() {
+            closeToolDrawer();
+            document.getElementById('page-studio').classList.add('hidden');
+            document.getElementById('page-landing').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        function loadPresetAndOpen(presetKey) {
+            applyTemplateData(presetKey);
+            openStudio();
+            showToast('Template loaded into Design Studio');
+        }
+
+        function applyTemplateData(presetKey) {
+            const tpl = TEMPLATES[presetKey] || TEMPLATES['royal-diploma'];
+
+            document.getElementById('input-org').value = tpl.org;
+            document.getElementById('input-title').value = tpl.title;
+            document.getElementById('input-subtitle').value = tpl.subtitle;
+            document.getElementById('input-recipient').value = tpl.recipient;
+            document.getElementById('input-body').value = tpl.body;
+            document.getElementById('input-date').value = tpl.date;
+            document.getElementById('input-id').value = tpl.id;
+            document.getElementById('input-sig1-name').value = tpl.sig1Name;
+            document.getElementById('input-sig1-title').value = tpl.sig1Title;
+            document.getElementById('input-sig2-name').value = tpl.sig2Name;
+            document.getElementById('input-sig2-title').value = tpl.sig2Title;
+
+            studioState.signatures[1].text = tpl.sig1Sign;
+            studioState.signatures[1].mode = 'type';
+            studioState.signatures[1].ink = tpl.ink;
+
+            studioState.signatures[2].text = tpl.sig2Sign;
+            studioState.signatures[2].mode = 'type';
+            studioState.signatures[2].ink = tpl.ink;
+
+            setPaperStock(tpl.paper);
+            setBorderFrame(tpl.border);
+            setAccentColor(tpl.accent);
+            setEmblemSeal(tpl.seal);
+            updateCertificate();
+            loadSignatoryDrawerState(studioState.activeSignatory);
+        }
+
+        // =========================================================================
+        // BUTTON-DRIVEN TOOL DRAWER LOGIC (Options ONLY appear on button click)
+        // =========================================================================
+        const DRAWER_TITLES = {
+            write: 'Writing & Text',
+            paper: 'Background & Paper',
+            sign: 'Name → Signature Studio',
+            seal: 'Seal & Typography',
+            export: 'Export & Print'
+        };
+
+        function toggleToolDrawer(toolKey) {
+            const drawer = document.getElementById('studio-drawer');
+            const hintPill = document.getElementById('studio-hint-pill');
+
+            // Clicking the already-open button collapses the drawer cleanly
+            if (studioState.activeDrawer === toolKey) {
+                closeToolDrawer();
+                return;
+            }
+
+            studioState.activeDrawer = toolKey;
+            drawer.classList.remove('hidden');
+            if (hintPill) hintPill.classList.add('hidden');
+
+            // Update Drawer Title
+            document.getElementById('drawer-title').textContent = DRAWER_TITLES[toolKey] || 'Inspector';
+
+            // Highlight active dock button
+            document.querySelectorAll('.dock-btn').forEach(btn => {
+                btn.classList.remove('bg-[#d4af37]/15', 'text-[#f3e5ab]', 'border', 'border-[#d4af37]/40');
+                btn.classList.add('text-stone-400');
+            });
+            const activeBtn = document.getElementById(`dock-btn-${toolKey}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-stone-400');
+                activeBtn.classList.add('bg-[#d4af37]/15', 'text-[#f3e5ab]', 'border', 'border-[#d4af37]/40');
+            }
+
+            // Show only the clicked tool's section
+            document.querySelectorAll('.drawer-section').forEach(sec => sec.classList.add('hidden'));
+            const activeSec = document.getElementById(`drawer-content-${toolKey}`);
+            if (activeSec) activeSec.classList.remove('hidden');
+
+            if (toolKey === 'sign') {
+                loadSignatoryDrawerState(studioState.activeSignatory);
+            }
+        }
+
+        function closeToolDrawer() {
+            studioState.activeDrawer = null;
+            document.getElementById('studio-drawer').classList.add('hidden');
+            document.querySelectorAll('.dock-btn').forEach(btn => {
+                btn.classList.remove('bg-[#d4af37]/15', 'text-[#f3e5ab]', 'border', 'border-[#d4af37]/40');
+                btn.classList.add('text-stone-400');
+            });
+        }
+
+        // =========================================================================
+        // LIVE CERTIFICATE TEXT UPDATER
+        // =========================================================================
+        function updateCertificate() {
+            document.getElementById('cert-org-display').textContent = document.getElementById('input-org').value;
+            document.getElementById('cert-title-display').textContent = document.getElementById('input-title').value || ' ';
+            document.getElementById('cert-subtitle-display').textContent = document.getElementById('input-subtitle').value;
+            document.getElementById('cert-recipient-display').textContent = document.getElementById('input-recipient').value || ' ';
+            document.getElementById('cert-body-display').textContent = document.getElementById('input-body').value;
+            document.getElementById('cert-date-display').textContent = document.getElementById('input-date').value;
+            document.getElementById('cert-id-display').textContent = document.getElementById('input-id').value;
+
+            document.getElementById('cert-sig1-name').textContent = document.getElementById('input-sig1-name').value;
+            document.getElementById('cert-sig1-title').textContent = document.getElementById('input-sig1-title').value;
+            document.getElementById('cert-sig2-name').textContent = document.getElementById('input-sig2-name').value;
+            document.getElementById('cert-sig2-title').textContent = document.getElementById('input-sig2-title').value;
+
+            renderSignatureOnCert(1);
+            renderSignatureOnCert(2);
+        }
+
+        function applyPresetTitle(title, subtitle) {
+            document.getElementById('input-title').value = title;
+            document.getElementById('input-subtitle').value = subtitle;
+            updateCertificate();
+        }
+
+        function syncPrintedNameToSign(num) {
+            const printed = document.getElementById(`input-sig${num}-name`).value;
+            const stripped = printed.replace(/^(Dr\.|Prof\.|Mr\.|Ms\.|Mrs\.)\s*/i, '');
+            studioState.signatures[num].text = stripped;
+            if (studioState.activeSignatory === num) {
+                document.getElementById('sig-name-input').value = stripped;
+                updateSignatureSpecimen();
+            }
+            updateCertificate();
+        }
+
+        // =========================================================================
+        // NAME → SIGNATURE CALLIGRAPHY ENGINE & HAND-DRAW PAD
+        // =========================================================================
+        function selectSignatoryTarget(num) {
+            studioState.activeSignatory = num;
+            const b1 = document.getElementById('sig-target-1');
+            const b2 = document.getElementById('sig-target-2');
+            if (num === 1) {
+                b1.className = 'py-2 px-2.5 text-xs font-semibold rounded-lg bg-[#d4af37] text-[#0b0d0e] transition cursor-pointer';
+                b2.className = 'py-2 px-2.5 text-xs font-medium rounded-lg text-stone-400 hover:text-white transition cursor-pointer';
+            } else {
+                b2.className = 'py-2 px-2.5 text-xs font-semibold rounded-lg bg-[#d4af37] text-[#0b0d0e] transition cursor-pointer';
+                b1.className = 'py-2 px-2.5 text-xs font-medium rounded-lg text-stone-400 hover:text-white transition cursor-pointer';
+            }
+            loadSignatoryDrawerState(num);
+        }
+
+        function loadSignatoryDrawerState(num) {
+            const sig = studioState.signatures[num];
+            document.getElementById('sig-name-input').value = sig.text;
+            document.getElementById('sig-slant-range').value = sig.slant;
+            document.getElementById('sig-slant-readout').textContent = `${sig.slant}°`;
+            document.getElementById('sig-size-range').value = sig.size;
+            document.getElementById('sig-size-readout').textContent = `${sig.size}%`;
+            document.getElementById('sig-swash-check').checked = sig.swash;
+
+            switchSignatureMode(sig.mode, false);
+
+            document.querySelectorAll('.sfont-btn').forEach(btn => {
+                if (btn.dataset.sfont === sig.font) {
+                    btn.classList.remove('border-white/10', 'bg-[#0b0d0e]');
+                    btn.classList.add('border-[#d4af37]', 'bg-[#d4af37]/15');
+                } else {
+                    btn.classList.remove('border-[#d4af37]', 'bg-[#d4af37]/15');
+                    btn.classList.add('border-white/10', 'bg-[#0b0d0e]');
+                }
+            });
+
+            updateSignatureSpecimen();
+        }
+
+        function switchSignatureMode(mode, rerender = true) {
+            const num = studioState.activeSignatory;
+            studioState.signatures[num].mode = mode;
+
+            const tTab = document.getElementById('sig-tab-type');
+            const dTab = document.getElementById('sig-tab-draw');
+            const tPanel = document.getElementById('sig-panel-type');
+            const dPanel = document.getElementById('sig-panel-draw');
+
+            if (mode === 'type') {
+                tTab.className = 'py-1.5 px-2 text-xs font-semibold rounded-lg bg-white/10 text-[#f3e5ab] transition cursor-pointer';
+                dTab.className = 'py-1.5 px-2 text-xs font-medium rounded-lg text-stone-400 hover:text-white transition cursor-pointer';
+                tPanel.classList.remove('hidden');
+                dPanel.classList.add('hidden');
+            } else {
+                dTab.className = 'py-1.5 px-2 text-xs font-semibold rounded-lg bg-white/10 text-[#f3e5ab] transition cursor-pointer';
+                tTab.className = 'py-1.5 px-2 text-xs font-medium rounded-lg text-stone-400 hover:text-white transition cursor-pointer';
+                dPanel.classList.remove('hidden');
+                tPanel.classList.add('hidden');
+            }
+            if (rerender) renderSignatureOnCert(num);
+        }
+
+        function onSignatureTextChange() {
+            const num = studioState.activeSignatory;
+            studioState.signatures[num].text = document.getElementById('sig-name-input').value;
+            studioState.signatures[num].mode = 'type';
+            updateSignatureSpecimen();
+            renderSignatureOnCert(num);
+        }
+
+        function formatAsInitials() {
+            const num = studioState.activeSignatory;
+            const parts = studioState.signatures[num].text.trim().split(/\s+/);
+            if (parts.length >= 2) {
+                const formatted = `${parts[0][0].toUpperCase()}. ${parts.slice(1).join(' ')}`;
+                studioState.signatures[num].text = formatted;
+                document.getElementById('sig-name-input').value = formatted;
+                updateSignatureSpecimen();
+                renderSignatureOnCert(num);
+            }
+        }
+
+        function setSigFont(fontClass) {
+            const num = studioState.activeSignatory;
+            studioState.signatures[num].font = fontClass;
+            studioState.signatures[num].mode = 'type';
+
+            document.querySelectorAll('.sfont-btn').forEach(btn => {
+                if (btn.dataset.sfont === fontClass) {
+                    btn.classList.remove('border-white/10', 'bg-[#0b0d0e]');
+                    btn.classList.add('border-[#d4af37]', 'bg-[#d4af37]/15');
+                } else {
+                    btn.classList.remove('border-[#d4af37]', 'bg-[#d4af37]/15');
+                    btn.classList.add('border-white/10', 'bg-[#0b0d0e]');
+                }
+            });
+
+            updateSignatureSpecimen();
+            renderSignatureOnCert(num);
+        }
+
+        function setSigInk(hex) {
+            const num = studioState.activeSignatory;
+            studioState.signatures[num].ink = hex;
+            updateSignatureSpecimen();
+            renderSignatureOnCert(num);
+        }
+
+        function onSigSlidersChange() {
+            const num = studioState.activeSignatory;
+            const slant = parseInt(document.getElementById('sig-slant-range').value, 10);
+            const size = parseInt(document.getElementById('sig-size-range').value, 10);
+            studioState.signatures[num].slant = slant;
+            studioState.signatures[num].size = size;
+
+            document.getElementById('sig-slant-readout').textContent = `${slant}°`;
+            document.getElementById('sig-size-readout').textContent = `${size}%`;
+
+            updateSignatureSpecimen();
+            renderSignatureOnCert(num);
+        }
+
+        function toggleSigSwash() {
+            const num = studioState.activeSignatory;
+            studioState.signatures[num].swash = document.getElementById('sig-swash-check').checked;
+            updateSignatureSpecimen();
+            renderSignatureOnCert(num);
+        }
+
+        function updateSignatureSpecimen() {
+            const sig = studioState.signatures[studioState.activeSignatory];
+            const el = document.getElementById('sig-specimen-text');
+            const swash = document.getElementById('sig-specimen-swash');
+
+            el.textContent = sig.text || 'Signature';
+            el.className = `${sig.font} text-3xl select-none transition-all`;
+            // For specimen preview on light cream card, ensure gold ink stays legible
+            el.style.color = sig.ink === '#f3e5ab' ? '#9a7228' : sig.ink;
+            el.style.transform = `rotate(${sig.slant}deg) scale(${sig.size / 100})`;
+
+            swash.style.color = el.style.color;
+            if (sig.swash && sig.text.trim()) swash.classList.remove('hidden');
+            else swash.classList.add('hidden');
+        }
+
+        function renderSignatureOnCert(num) {
+            const sig = studioState.signatures[num];
+            const scriptEl = document.getElementById(`cert-sig${num}-script`);
+            const imgEl = document.getElementById(`cert-sig${num}-img`);
+            const swashEl = document.getElementById(`cert-sig${num}-swash`);
+
+            if (sig.mode === 'draw' && sig.drawnUrl) {
+                scriptEl.classList.add('hidden');
+                swashEl.classList.add('hidden');
+                imgEl.src = sig.drawnUrl;
+                imgEl.classList.remove('hidden');
+            } else {
+                imgEl.classList.add('hidden');
+                scriptEl.classList.remove('hidden');
+                scriptEl.textContent = sig.text;
+                scriptEl.className = `${sig.font} leading-none`;
+                scriptEl.style.color = sig.ink;
+                scriptEl.style.fontSize = `${(2.45 * (sig.size / 100)).toFixed(2)}cqw`;
+                scriptEl.style.transform = `rotate(${sig.slant}deg)`;
+
+                swashEl.style.color = sig.ink;
+                if (sig.swash && sig.text.trim()) swashEl.classList.remove('hidden');
+                else swashEl.classList.add('hidden');
+            }
+        }
+
+        // Hand-Draw Signature Canvas Pad
+        let isDrawingPad = false;
+        function initHandDrawPad() {
+            const canvas = document.getElementById('hand-draw-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            ctx.lineWidth = 2.6;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            const coords = (e) => {
+                const rect = canvas.getBoundingClientRect();
+                const cx = e.touches ? e.touches[0].clientX : e.clientX;
+                const cy = e.touches ? e.touches[0].clientY : e.clientY;
+                return {
+                    x: (cx - rect.left) * (canvas.width / rect.width),
+                    y: (cy - rect.top) * (canvas.height / rect.height)
+                };
+            };
+
+            const start = (e) => {
+                isDrawingPad = true;
+                const ink = studioState.signatures[studioState.activeSignatory].ink;
+                ctx.strokeStyle = ink === '#f3e5ab' ? '#b48a3e' : ink;
+                const p = coords(e);
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+            };
+            const move = (e) => {
+                if (!isDrawingPad) return;
+                if (e.cancelable) e.preventDefault();
+                const p = coords(e);
+                ctx.lineTo(p.x, p.y);
+                ctx.stroke();
+            };
+            const stop = () => { isDrawingPad = false; };
+
+            canvas.addEventListener('mousedown', start);
+            canvas.addEventListener('mousemove', move);
+            window.addEventListener('mouseup', stop);
+
+            canvas.addEventListener('touchstart', start, { passive: false });
+            canvas.addEventListener('touchmove', move, { passive: false });
+            canvas.addEventListener('touchend', stop);
+        }
+
+        function clearHandDrawPad() {
+            const canvas = document.getElementById('hand-draw-canvas');
+            canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        function applyHandDrawnSignature() {
+            const canvas = document.getElementById('hand-draw-canvas');
+            const num = studioState.activeSignatory;
+            studioState.signatures[num].drawnUrl = canvas.toDataURL('image/png');
+            studioState.signatures[num].mode = 'draw';
+            renderSignatureOnCert(num);
+            showToast(`Custom drawn signature applied to Signatory #${num}`);
+        }
+
+        // =========================================================================
+        // BACKGROUND PAPER, BORDERS, SEALS & TYPOGRAPHY
+        // =========================================================================
+        function setPaperStock(paperClass) {
+            const cert = document.getElementById('certificate-canvas');
+            const allPapers = [
+                'paper-ivory-parchment',
+                'paper-guilloche-wave',
+                'paper-royal-marble',
+                'paper-vintage-linen',
+                'paper-imperial-obsidian'
+            ];
+            cert.classList.remove(...allPapers);
+            cert.classList.add(paperClass);
+            studioState.paperStock = paperClass;
+
+            // Automatically adapt signature ink contrast when switching to/from Imperial Obsidian
+            if (paperClass === 'paper-imperial-obsidian') {
+                [1, 2].forEach(n => {
+                    if (studioState.signatures[n].ink === '#0f172a') studioState.signatures[n].ink = '#f3e5ab';
+                });
+            } else {
+                [1, 2].forEach(n => {
+                    if (studioState.signatures[n].ink === '#f3e5ab') studioState.signatures[n].ink = '#0f172a';
+                });
+            }
+            renderSignatureOnCert(1);
+            renderSignatureOnCert(2);
+
+            document.querySelectorAll('.paper-opt-btn').forEach(btn => {
+                btn.classList.remove('border-[#d4af37]', 'bg-[#d4af37]/10');
+                btn.classList.add('border-white/10', 'bg-[#0b0d0e]');
+            });
+            const active = document.getElementById(`paper-btn-${paperClass}`);
+            if (active) {
+                active.classList.remove('border-white/10', 'bg-[#0b0d0e]');
+                active.classList.add('border-[#d4af37]', 'bg-[#d4af37]/10');
+            }
+        }
+
+        function toggleWatermark() {
+            const wm = document.getElementById('cert-watermark');
+            if (document.getElementById('watermark-toggle').checked) wm.classList.remove('hidden');
+            else wm.classList.add('hidden');
+        }
+
+        function setBorderFrame(frameKey) {
+            studioState.borderFrame = frameKey;
+            document.querySelectorAll('.border-opt-btn').forEach(btn => {
+                btn.classList.remove('border-[#d4af37]', 'bg-[#d4af37]/10');
+                btn.classList.add('border-white/10', 'bg-[#0b0d0e]');
+            });
+            const active = document.getElementById(`border-btn-${frameKey}`);
+            if (active) {
+                active.classList.remove('border-white/10', 'bg-[#0b0d0e]');
+                active.classList.add('border-[#d4af37]', 'bg-[#d4af37]/10');
+            }
+            renderBorderFrame();
+        }
+
+        function renderBorderFrame() {
+            const layer = document.getElementById('cert-border-layer');
+            const c = studioState.accentColor;
+
+            if (studioState.borderFrame === 'classic-filigree') {
+                layer.innerHTML = `
+                    <div class="absolute inset-[2.2%] border-[3px]" style="border-color: ${c};"></div>
+                    <div class="absolute inset-[3.1%] border" style="border-color: ${c}; opacity: 0.6;"></div>
+                    <svg class="absolute top-[2.2%] left-[2.2%] w-[7cqw] h-[7cqw]" viewBox="0 0 100 100" fill="none">
+                        <path d="M0 0 H100 V12 H12 V100 H0 Z" fill="${c}"/>
+                        <path d="M20 20 H65 V26 H26 V65 H20 Z" fill="${c}" opacity="0.7"/>
+                    </svg>
+                    <svg class="absolute top-[2.2%] right-[2.2%] w-[7cqw] h-[7cqw] rotate-90" viewBox="0 0 100 100" fill="none">
+                        <path d="M0 0 H100 V12 H12 V100 H0 Z" fill="${c}"/>
+                        <path d="M20 20 H65 V26 H26 V65 H20 Z" fill="${c}" opacity="0.7"/>
+                    </svg>
+                    <svg class="absolute bottom-[2.2%] right-[2.2%] w-[7cqw] h-[7cqw] rotate-180" viewBox="0 0 100 100" fill="none">
+                        <path d="M0 0 H100 V12 H12 V100 H0 Z" fill="${c}"/>
+                        <path d="M20 20 H65 V26 H26 V65 H20 Z" fill="${c}" opacity="0.7"/>
+                    </svg>
+                    <svg class="absolute bottom-[2.2%] left-[2.2%] w-[7cqw] h-[7cqw] -rotate-90" viewBox="0 0 100 100" fill="none">
+                        <path d="M0 0 H100 V12 H12 V100 H0 Z" fill="${c}"/>
+                        <path d="M20 20 H65 V26 H26 V65 H20 Z" fill="${c}" opacity="0.7"/>
+                    </svg>
+                `;
+            } else if (studioState.borderFrame === 'royal-sash') {
+                layer.innerHTML = `
+                    <div class="absolute inset-[2.2%] border-2" style="border-color: ${c};"></div>
+                    <svg class="absolute top-0 left-0 w-[16cqw] h-[16cqw]" viewBox="0 0 100 100">
+                        <polygon points="0,0 100,0 0,100" fill="${c}"/>
+                        <polygon points="0,0 78,0 0,78" fill="#ffffff" opacity="0.16"/>
+                    </svg>
+                    <svg class="absolute bottom-0 right-0 w-[16cqw] h-[16cqw] rotate-180" viewBox="0 0 100 100">
+                        <polygon points="0,0 100,0 0,100" fill="${c}"/>
+                        <polygon points="0,0 78,0 0,78" fill="#ffffff" opacity="0.16"/>
+                    </svg>
+                `;
+            } else if (studioState.borderFrame === 'academic-double') {
+                layer.innerHTML = `
+                    <div class="absolute inset-[2%] border-[6px]" style="border-color: ${c};"></div>
+                    <div class="absolute inset-[3.4%] border-[1.5px] border-dashed" style="border-color: ${c};"></div>
+                    <div class="absolute inset-[4.2%] border" style="border-color: ${c}; opacity: 0.4;"></div>
+                `;
+            } else if (studioState.borderFrame === 'art-deco') {
+                layer.innerHTML = `
+                    <div class="absolute inset-[2.2%] border-[2px]" style="border-color: ${c};"></div>
+                    <div class="absolute inset-[3.3%] border-[1px]" style="border-color: ${c}; opacity: 0.75;"></div>
+                    <div class="absolute top-[1.4%] left-[50%] -translate-x-1/2 w-[18cqw] h-[1.6cqw]" style="background-color: ${c};"></div>
+                    <div class="absolute bottom-[1.4%] left-[50%] -translate-x-1/2 w-[18cqw] h-[1.6cqw]" style="background-color: ${c};"></div>
+                `;
+            }
+        }
+
+        function setAccentColor(hex) {
+            studioState.accentColor = hex;
+            document.getElementById('accent-color-input').value = hex;
+            document.getElementById('cert-title-display').style.color = hex;
+            document.getElementById('cert-div-left').style.backgroundColor = hex;
+            document.getElementById('cert-div-right').style.backgroundColor = hex;
+            document.getElementById('cert-div-diamond').style.backgroundColor = hex;
+            document.querySelectorAll('#cert-watermark circle, #cert-watermark polygon').forEach(el => el.setAttribute('stroke', hex));
+            renderBorderFrame();
+            renderEmblemSeal();
+        }
+
+        function setEmblemSeal(sealKey) {
+            studioState.sealType = sealKey;
+            document.querySelectorAll('.seal-opt-btn').forEach(btn => {
+                btn.classList.remove('border-[#d4af37]', 'bg-[#d4af37]/10');
+                btn.classList.add('border-white/10', 'bg-[#0b0d0e]');
+            });
+            const active = document.getElementById(`seal-opt-${sealKey}`);
+            if (active) {
+                active.classList.remove('border-white/10', 'bg-[#0b0d0e]');
+                active.classList.add('border-[#d4af37]', 'bg-[#d4af37]/10');
+            }
+            renderEmblemSeal();
+        }
+
+        function renderEmblemSeal() {
+            const box = document.getElementById('cert-seal-box');
+            const c = studioState.accentColor;
+
+            if (studioState.sealType === 'rosette') {
+                box.innerHTML = `
+                    <svg viewBox="0 0 120 130" class="w-full h-full drop-shadow-sm">
+                        <polygon points="42,78 28,125 45,115 56,125 60,82" fill="${c}" opacity="0.85"/>
+                        <polygon points="78,78 92,125 75,115 64,125 60,82" fill="${c}"/>
+                        <circle cx="60" cy="52" r="38" fill="${c}"/>
+                        <circle cx="60" cy="52" r="32" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="3 2"/>
+                        <circle cx="60" cy="52" r="25" fill="none" stroke="#ffffff" stroke-width="1"/>
+                        <polygon points="60,34 65,46 78,46 67,54 71,66 60,58 49,66 53,54 42,46 55,46" fill="#ffffff"/>
+                    </svg>
+                `;
+            } else if (studioState.sealType === 'crown') {
+                box.innerHTML = `
+                    <svg viewBox="0 0 120 120" class="w-full h-full">
+                        <circle cx="60" cy="60" r="46" fill="${c}" opacity="0.15" stroke="${c}" stroke-width="3"/>
+                        <circle cx="60" cy="60" r="38" fill="none" stroke="${c}" stroke-width="1.2" stroke-dasharray="4 2"/>
+                        <path d="M35 72 L40 46 L52 58 L60 40 L68 58 L80 46 L85 72 Z" fill="${c}"/>
+                        <rect x="35" y="75" width="50" height="5" rx="2" fill="${c}"/>
+                    </svg>
+                `;
+            } else if (studioState.sealType === 'laurel') {
+                box.innerHTML = `
+                    <svg viewBox="0 0 120 120" class="w-full h-full">
+                        <circle cx="60" cy="60" r="44" fill="none" stroke="${c}" stroke-width="2.5"/>
+                        <circle cx="60" cy="60" r="36" fill="${c}" opacity="0.12"/>
+                        <path d="M44 82 C30 70, 30 45, 46 34 M76 82 C90 70, 90 45, 74 34" stroke="${c}" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+                        <polygon points="60,40 64,51 76,51 66,58 70,69 60,62 50,69 54,58 44,51 56,51" fill="${c}"/>
+                    </svg>
+                `;
+            } else {
+                box.innerHTML = `
+                    <svg viewBox="0 0 120 120" class="w-full h-full">
+                        <circle cx="60" cy="60" r="45" fill="none" stroke="${c}" stroke-width="3"/>
+                        <circle cx="60" cy="60" r="39" fill="none" stroke="${c}" stroke-width="1"/>
+                        <text x="60" y="67" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="24" fill="${c}">A&amp;C</text>
+                    </svg>
+                `;
+            }
+        }
+
+        function setTypographyPairing(pairKey) {
+            studioState.typoPairing = pairKey;
+            document.querySelectorAll('.typo-opt-btn').forEach(btn => {
+                btn.classList.remove('border-[#d4af37]', 'bg-[#d4af37]/10');
+                btn.classList.add('border-white/10', 'bg-[#0b0d0e]');
+            });
+            const active = document.getElementById(`typo-opt-${pairKey}`);
+            if (active) {
+                active.classList.remove('border-white/10', 'bg-[#0b0d0e]');
+                active.classList.add('border-[#d4af37]', 'bg-[#d4af37]/10');
+            }
+
+            const title = document.getElementById('cert-title-display');
+            const recip = document.getElementById('cert-recipient-display');
+            const body = document.getElementById('cert-body-display');
+
+            if (pairKey === 'imperial') {
+                title.className = 'cert-title font-cinzel font-bold uppercase';
+                recip.className = 'cert-recipient sig-great-vibes py-[0.15cqw] break-words';
+                body.className = 'cert-body font-cormorant max-w-[78%] mx-auto whitespace-pre-line opacity-90';
+            } else if (pairKey === 'sovereign') {
+                title.className = 'cert-title font-cormorant font-bold uppercase tracking-widest';
+                recip.className = 'cert-recipient font-cormorant italic font-bold py-[0.15cqw] break-words';
+                body.className = 'cert-body font-cormorant max-w-[78%] mx-auto whitespace-pre-line opacity-90';
+            } else {
+                title.className = 'cert-title font-cinzel font-extrabold uppercase tracking-wider';
+                recip.className = 'cert-recipient font-inter font-bold py-[0.15cqw] break-words tracking-tight';
+                body.className = 'cert-body font-inter max-w-[78%] mx-auto whitespace-pre-line opacity-85';
+            }
+            title.style.color = studioState.accentColor;
+        }
+
+        // =========================================================================
+        // ZOOM, FULLSCREEN PREVIEW & 3X HIGH-RES PNG EXPORT
+        // =========================================================================
+        function adjustZoom(delta) {
+            studioState.zoom = Math.min(1.3, Math.max(0.6, +(studioState.zoom + delta).toFixed(1)));
+            const cert = document.getElementById('certificate-canvas');
+            cert.style.transform = `scale(${studioState.zoom})`;
+            document.getElementById('zoom-level-label').textContent = `${Math.round(studioState.zoom * 100)}%`;
+        }
+
+        function openFullscreenModal() {
+            const modal = document.getElementById('fullscreen-modal');
+            const target = document.getElementById('fullscreen-clone-target');
+            const original = document.getElementById('certificate-canvas');
+            const clone = original.cloneNode(true);
+            clone.style.transform = 'none';
+            clone.style.maxWidth = '1050px';
+            target.innerHTML = '';
+            target.appendChild(clone);
+            modal.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeFullscreenModal() {
+            document.getElementById('fullscreen-modal').classList.add('hidden');
+        }
+
+        async function downloadPNG() {
+            showToast('Rendering 3x high-resolution archival PNG...');
+            const cert = document.getElementById('certificate-canvas');
+            const prevTransform = cert.style.transform;
+            cert.style.transform = 'none';
+
+            try {
+                const recipient = document.getElementById('input-recipient').value.trim() || 'Aurelia_Certificate';
+                const safeName = recipient.replace(/[^a-z0-9]/gi, '_').toLowerCase();
+
+                const canvas = await html2canvas(cert, {
+                    scale: 3,
+                    useCORS: true,
+                    logging: false
+                });
+
+                const link = document.createElement('a');
+                link.download = `${safeName}_certificate.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                showToast('3x PNG Certificate exported successfully!');
+            } catch (err) {
+                console.error(err);
+                showToast('Export encountered an issue — try Print / Save as PDF.');
+            } finally {
+                cert.style.transform = prevTransform;
+            }
+        }
+
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3200);
+        }
+    </script>
+</body>
+</html>
